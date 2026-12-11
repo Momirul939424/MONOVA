@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.media.AudioManager
 import android.os.BatteryManager
+import android.os.Build
 import android.view.KeyEvent
 import android.widget.RemoteViews
 import androidx.core.graphics.ColorUtils
@@ -97,7 +98,7 @@ class StatusWidget : ThemedWidget(R.layout.widget_status) {
         listOf(R.id.w_weather, R.id.w_label, R.id.w_pct).forEach { v.setTextColor(it, hex(p.text)) }
         v.setTextViewText(R.id.w_weather, WidgetData.weatherLine(st)); v.setTextViewText(R.id.w_pct, "$pct%")
         v.setProgressBar(R.id.w_bar, 100, pct, false)
-        v.setProgressTintList(R.id.w_bar, ColorStateList.valueOf(hex(p.primary)))
+        if (Build.VERSION.SDK_INT >= 31) v.setColorStateList(R.id.w_bar, "setProgressTintList", ColorStateList.valueOf(hex(p.primary)))
         v.setOnClickPendingIntent(R.id.w_root, WidgetData.openStudio(ctx))
     }
 }
