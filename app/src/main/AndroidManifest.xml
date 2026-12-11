@@ -4,6 +4,8 @@
     <!-- Normal permissions only. Used for: swipe-down notification shade gesture; uninstall action from app menu. -->
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- Sets the theme wallpaper (normal permission, no runtime prompt). -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
 
     <!-- Launcher apps enumerate via LauncherApps; this query keeps package visibility explicit. -->
     <queries>
@@ -44,5 +46,30 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <receiver android:name=".widgets.EditorialWidget" android:exported="false" android:label="MONOVA Editorial">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_editorial_info" />
+        </receiver>
+        <receiver android:name=".widgets.MinimalWidget" android:exported="false" android:label="MONOVA Minimal">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_minimal_info" />
+        </receiver>
+        <receiver android:name=".widgets.StatusWidget" android:exported="false" android:label="MONOVA Status">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_status_info" />
+        </receiver>
+        <receiver android:name=".widgets.MusicWidget" android:exported="false" android:label="MONOVA Music">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_music_info" />
+        </receiver>
+        <receiver android:name=".widgets.MediaKeyReceiver" android:exported="false" />
+
+        <!-- Icon pack entry points: launchers that support icon packs (Nova, Lawnchair, ADW, Apex...) discover MONOVA through these filters and read res/xml/appfilter.xml -->
+        <activity-alias android:name=".IconPackEntry" android:targetActivity=".feature.MainActivity" android:exported="true" android:label="MONOVA Icons">
+            <intent-filter><action android:name="com.novalauncher.THEME" /><category android:name="com.novalauncher.category.CUSTOM_ICON_PICKER" /></intent-filter>
+            <intent-filter><action android:name="org.adw.launcher.THEMES" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+            <intent-filter><action android:name="com.anddoes.launcher.THEME" /></intent-filter>
+        </activity-alias>
     </application>
 </manifest>

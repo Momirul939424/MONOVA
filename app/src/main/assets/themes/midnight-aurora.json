@@ -19,7 +19,8 @@
       "#0B3C49",
       "#00695C"
     ],
-    "angle": 135
+    "angle": 135,
+    "art": "orb"
   },
   "font": "condensed",
   "grid": {

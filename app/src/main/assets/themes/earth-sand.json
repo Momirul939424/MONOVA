@@ -18,7 +18,8 @@
       "#F1E6D2",
       "#E0CBA5"
     ],
-    "angle": 135
+    "angle": 135,
+    "art": "ridge"
   },
   "font": "sans",
   "grid": {

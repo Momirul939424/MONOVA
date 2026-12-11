@@ -14,3 +14,7 @@
 - Swipe-down notification shade uses reflection on `StatusBarManager` and may not work on every OEM ROM.
 - No lock-screen gesture (needs Accessibility/Device Admin, deliberately not used).
 - Weather/calendar widgets don't read the user's calendar (no READ_CALENDAR permission).
+- **Theme-app scope**: MONOVA cannot change another launcher's layout, dock or folders; it supplies wallpaper, widgets and icons only.
+- **Icon pack** maps ~18 popular apps by component name (exact names vary by app version/OEM); other apps get a dark round background via the mask. Icon packs are not shown by launchers that don't support them (e.g. stock Pixel Launcher).
+- **Wallpapers** are procedurally drawn art, not photographs; they will not look identical to the reference mock-ups.
+- **Widgets** refresh every 30 min (Android minimum) and on theme change; battery % may lag. Weather is manual.

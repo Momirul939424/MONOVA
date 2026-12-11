@@ -18,6 +18,7 @@ object ThemeValidator {
         if (t.wallpaper.type !in ThemeConstants.wallpaperTypes) e += "Unknown wallpaper type"
         if (t.wallpaper.colors.isEmpty() || t.wallpaper.colors.size > 5) e += "Wallpaper needs 1-5 colors"
         t.wallpaper.colors.filterNot { hex.matches(it) }.forEach { e += "Bad wallpaper color $it" }
+        if (t.wallpaper.art !in ThemeConstants.arts) e += "Unknown wallpaper art '${t.wallpaper.art}'"
         if (t.font !in ThemeConstants.fonts) e += "Unknown font '${t.font}'"
         if (t.iconShape !in ThemeConstants.iconShapes) e += "Unknown icon shape '${t.iconShape}'"
         if (t.grid.columns !in 3..6) e += "Grid columns must be 3-6"

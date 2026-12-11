@@ -26,6 +26,11 @@ class ThemeEngineTest {
         val t = (ThemeCodec.parse(sample()) as ParseResult.Ok).theme.copy(iconMappings = mapOf("com.a.b" to "../../x"))
         assertTrue(ThemeValidator.validate(t).isNotEmpty())
     }
+    @Test fun rejectsUnknownWallpaperArt() {
+        val t = (ThemeCodec.parse(sample()) as ParseResult.Ok).theme
+        assertTrue(ThemeValidator.validate(t.copy(wallpaper = t.wallpaper.copy(art = "evil"))).isNotEmpty())
+        assertTrue(ThemeValidator.validate(t.copy(wallpaper = t.wallpaper.copy(art = "ridge"))).isEmpty())
+    }
     @Test fun exportImportRoundTrip() {
         val t = (ThemeCodec.parse(sample()) as ParseResult.Ok).theme
         val again = ThemeCodec.parse(ThemeCodec.export(t))

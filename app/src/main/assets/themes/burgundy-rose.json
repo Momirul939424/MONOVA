@@ -18,7 +18,8 @@
       "#14090B",
       "#7A1F3A"
     ],
-    "angle": 135
+    "angle": 135,
+    "art": "lines"
   },
   "font": "condensed",
   "grid": {

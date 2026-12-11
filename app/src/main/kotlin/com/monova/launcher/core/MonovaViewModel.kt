@@ -9,6 +9,9 @@ import com.monova.engine.*
 import com.monova.launcher.data.*
 import com.monova.launcher.launcher.AppEntry
 import com.monova.launcher.launcher.AppRepository
+import com.monova.launcher.engine.WallpaperRenderer
+import com.monova.launcher.widgets.WidgetData
+import android.app.WallpaperManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -149,12 +152,24 @@ class MonovaViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ---------- themes ----------
-    fun applyTheme(id: String) = viewModelScope.launch(Dispatchers.IO) {
+    /** Applies a theme: launcher config, placed MONOVA widgets, and optionally the system wallpaper ("full look"). */
+    fun applyTheme(id: String, withWallpaper: Boolean = false) = viewModelScope.launch(Dispatchers.IO) {
         val t = db.themes().get(id)?.parse() ?: return@launch
         settingsRepo.setTheme(id)
         db.items().deleteBuiltinWidgets()
         t.widgets.forEach { insertBuiltinWidget(it, t.grid.columns) }
         reflow(t.grid.columns, t.grid.rows, t.grid.pages)
+        if (withWallpaper) setSystemWallpaper(id)
+        WidgetData.refreshAll(ctx)
+    }
+
+    /** Renders the theme wallpaper at screen size and sets it on home + lock screen. */
+    suspend fun setSystemWallpaper(id: String?): Boolean = withContext(Dispatchers.IO) {
+        val t = (if (id == null) activeTheme.value else db.themes().get(id)?.parse()) ?: return@withContext false
+        val dm = ctx.resources.displayMetrics; val wm = WallpaperManager.getInstance(ctx)
+        val bmp = WallpaperRenderer.render(t, maxOf(dm.widthPixels, wm.desiredMinimumWidth), maxOf(dm.heightPixels, wm.desiredMinimumHeight))
+        val ok = runCatching { wm.setBitmap(bmp, null, true, WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK) }.isSuccess
+        bmp.recycle(); ok
     }
 
     /** Re-place home apps that no longer fit the active grid. */

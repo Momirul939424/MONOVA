@@ -18,7 +18,8 @@
       "#10061E",
       "#311B92"
     ],
-    "angle": 135
+    "angle": 135,
+    "art": "orb"
   },
   "font": "cursive",
   "grid": {

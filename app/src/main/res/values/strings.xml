@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wd_editorial">Editorial: big day, date, time and weather in your theme colors</string>
+    <string name="wd_minimal">Minimal: greeting, date, time and temperature</string>
+    <string name="wd_status">Status: weather line and battery bar</string>
+    <string name="wd_music">Music: previous, play/pause, next</string>
+</resources>

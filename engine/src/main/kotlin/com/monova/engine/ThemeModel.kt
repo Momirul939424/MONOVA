@@ -31,6 +31,7 @@ data class Wallpaper(
     val type: String = "gradient", // gradient | solid
     val colors: List<String> = listOf("#000000", "#111111"),
     val angle: Int = 90,
+    val art: String = "none", // none | ridge | orb | lines (drawn procedurally, no bitmap assets)
 )
 
 @Serializable data class Grid(val columns: Int = 4, val rows: Int = 6, val pages: Int = 2)
@@ -45,5 +46,6 @@ object ThemeConstants {
     val iconShapes = setOf("circle", "squircle", "square", "teardrop")
     val widgetTypes = setOf("clock", "date", "weather", "battery", "calendar", "music")
     val wallpaperTypes = setOf("gradient", "solid")
+    val arts = setOf("none", "ridge", "orb", "lines")
     const val MAX_JSON_BYTES = 256 * 1024
 }

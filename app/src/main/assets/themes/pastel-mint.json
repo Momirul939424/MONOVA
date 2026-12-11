@@ -18,7 +18,8 @@
       "#EDF8F2",
       "#CBEEDC"
     ],
-    "angle": 135
+    "angle": 135,
+    "art": "orb"
   },
   "font": "serif",
   "grid": {

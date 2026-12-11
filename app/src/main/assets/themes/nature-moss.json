@@ -18,7 +18,8 @@
       "#16200F",
       "#3B5323"
     ],
-    "angle": 135
+    "angle": 135,
+    "art": "ridge"
   },
   "font": "mono",
   "grid": {

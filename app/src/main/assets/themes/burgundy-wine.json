@@ -19,7 +19,8 @@
       "#4A1228",
       "#6D1A36"
     ],
-    "angle": 135
+    "angle": 135,
+    "art": "lines"
   },
   "font": "sans",
   "grid": {

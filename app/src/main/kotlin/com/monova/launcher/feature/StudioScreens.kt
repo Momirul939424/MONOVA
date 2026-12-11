@@ -1,6 +1,9 @@
 package com.monova.launcher.feature
 
 import android.app.role.RoleManager
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import com.monova.launcher.widgets.*
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
@@ -71,24 +74,44 @@ fun PreviewBox(t: ThemePackage, modifier: Modifier = Modifier) {
 @Composable
 fun HomeTab(vm: MonovaViewModel) {
     val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
     val theme by vm.activeTheme.collectAsState()
-    val roleLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {}
-    LazyColumn(Modifier.fillMaxSize().padding(20.dp).statusBarsPadding()) {
+    var msg by remember { mutableStateOf<String?>(null) }
+    fun pin(cls: Class<*>) {
+        val m = AppWidgetManager.getInstance(ctx)
+        if (m.isRequestPinAppWidgetSupported) m.requestPinAppWidget(ComponentName(ctx, cls), null, null)
+        else msg = "Your launcher can't pin widgets directly. Long-press the home screen > Widgets > MONOVA."
+    }
+    LazyColumn(Modifier.fillMaxSize().padding(20.dp).statusBarsPadding(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             Text("MONOVA", fontSize = 44.sp, fontWeight = FontWeight.Thin, letterSpacing = 6.sp)
             Text("YOUR PHONE. YOUR AESTHETIC. YOUR IDENTITY.", fontSize = 10.sp, letterSpacing = 2.sp, color = MaterialTheme.colorScheme.secondary)
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(18.dp))
             theme?.let { ThemeCard(it, selected = true, Modifier.fillMaxWidth()) }
-            Spacer(Modifier.height(20.dp))
-            Button({
-                val rm = ctx.getSystemService(RoleManager::class.java)
-                if (Build.VERSION.SDK_INT >= 29 && rm.isRoleAvailable(RoleManager.ROLE_HOME) && !rm.isRoleHeld(RoleManager.ROLE_HOME))
-                    roleLauncher.launch(rm.createRequestRoleIntent(RoleManager.ROLE_HOME))
-                else ctx.startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
-            }, Modifier.fillMaxWidth().height(52.dp)) { Text("Set MONOVA as default launcher") }
-            Spacer(Modifier.height(10.dp))
-            OutlinedButton({ ctx.startActivity(Intent(ctx, LauncherActivity::class.java)) }, Modifier.fillMaxWidth().height(52.dp)) { Text("Open launcher") }
         }
+        item {
+            Text("1 · Wallpaper", fontWeight = FontWeight.Medium)
+            Text("Sets this theme's wallpaper on your home and lock screen.", fontSize = 12.sp)
+            Button({ scope.launch { msg = if (vm.setSystemWallpaper(null)) "Wallpaper set" else "Could not set wallpaper" } }, Modifier.fillMaxWidth()) { Text("Set matching wallpaper") }
+        }
+        item {
+            Text("2 · Widgets", fontWeight = FontWeight.Medium)
+            Text("Tap to add to your home screen. They use your active theme's colors and update when you change theme.", fontSize = 12.sp)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton({ pin(EditorialWidget::class.java) }) { Text("Editorial") }
+                OutlinedButton({ pin(MinimalWidget::class.java) }) { Text("Minimal") }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton({ pin(StatusWidget::class.java) }) { Text("Status") }
+                OutlinedButton({ pin(MusicWidget::class.java) }) { Text("Music") }
+            }
+        }
+        item {
+            Text("3 · Icon pack", fontWeight = FontWeight.Medium)
+            Text("In Nova, Lawnchair, Niagara, ADW or Apex Launcher: Settings > Icon style / Icon pack > choose MONOVA Icons. Apps without a custom icon get a matching dark round background.", fontSize = 12.sp)
+        }
+        item { msg?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary) } }
+        item { Spacer(Modifier.height(24.dp)) }
     }
 }
 
@@ -107,8 +130,9 @@ fun ExploreTab(vm: MonovaViewModel, openEditor: () -> Unit) {
         }
         item { Spacer(Modifier.height(24.dp)) }
     }
-    preview?.let { t -> AlertDialog({ preview = null }, title = { Text(t.name) }, text = { PreviewBox(t, Modifier.fillMaxWidth().height(220.dp)) },
-        confirmButton = { Button({ vm.applyTheme(t.id); preview = null }) { Text("Apply") } },
+    preview?.let { t -> AlertDialog({ preview = null }, title = { Text(t.name) }, text = { Column { PreviewBox(t, Modifier.fillMaxWidth().height(220.dp)); Spacer(Modifier.height(8.dp))
+            FilledTonalButton({ vm.applyTheme(t.id, withWallpaper = true); preview = null }, Modifier.fillMaxWidth()) { Text("Apply full look (+ wallpaper)") } } },
+        confirmButton = { Button({ vm.applyTheme(t.id); preview = null }) { Text("Apply theme") } },
         dismissButton = { TextButton({ EditorSeed.base = t; preview = null; openEditor() }) { Text("Customize") } }) }
 }
 
@@ -245,7 +269,18 @@ fun ProfileTab(vm: MonovaViewModel) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(s.doubleTap == "drawer", { scope.launch { vm.settingsRepo.setDoubleTap("drawer") } }, { Text("Open drawer") })
                 FilterChip(s.doubleTap == "none", { scope.launch { vm.settingsRepo.setDoubleTap("none") } }, { Text("Nothing") }) } }
-        item { OutlinedButton({ vm.resetLayout() }) { Text("Reset home layout") } }
+        item { Text("Launcher mode (optional)", fontWeight = FontWeight.Medium)
+            Text("MONOVA can also replace your launcher. Most people keep their own launcher and use MONOVA for wallpaper, widgets and icons.", fontSize = 12.sp)
+            val ctx = LocalContext.current
+            val roleLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {}
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton({ ctx.startActivity(Intent(ctx, LauncherActivity::class.java)) }) { Text("Open") }
+                OutlinedButton({
+                    val rm = ctx.getSystemService(RoleManager::class.java)
+                    if (rm.isRoleAvailable(RoleManager.ROLE_HOME) && !rm.isRoleHeld(RoleManager.ROLE_HOME)) roleLauncher.launch(rm.createRequestRoleIntent(RoleManager.ROLE_HOME))
+                    else ctx.startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
+                }) { Text("Set as default") } } }
+        item { OutlinedButton({ vm.resetLayout() }) { Text("Reset launcher layout") } }
         item { Text("Known limits: weather is entered manually (no network); music widget sends media keys; the system wallpaper itself is not changed — MONOVA draws its own background; no lock-screen control.", fontSize = 12.sp, color = MaterialTheme.colorScheme.secondary) }
     }
 }
