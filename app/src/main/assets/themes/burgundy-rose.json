@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "burgundy-rose",
+  "name": "Rose Noir",
+  "collection": "BURGUNDY",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#14090B",
+    "surface": "#2B1519",
+    "primary": "#9E2A4B",
+    "onPrimary": "#FFFFFF",
+    "text": "#F7E9EC",
+    "accent": "#F4B6C2"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#14090B",
+      "#7A1F3A"
+    ],
+    "angle": 135
+  },
+  "font": "condensed",
+  "grid": {
+    "columns": 4,
+    "rows": 5,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "teardrop",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

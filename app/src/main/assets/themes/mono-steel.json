@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "mono-steel",
+  "name": "Steel",
+  "collection": "MONOCHROME",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#1C1E20",
+    "surface": "#2B2E31",
+    "primary": "#C9CDD1",
+    "onPrimary": "#1C1E20",
+    "text": "#ECEFF1",
+    "accent": "#78909C"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#1C1E20",
+      "#3A3F44"
+    ],
+    "angle": 135
+  },
+  "font": "mono",
+  "grid": {
+    "columns": 5,
+    "rows": 7,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "squircle",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

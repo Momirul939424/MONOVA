@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "midnight-deep",
+  "name": "Deep Blue",
+  "collection": "MIDNIGHT",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#050B1E",
+    "surface": "#0D1838",
+    "primary": "#3D5AFE",
+    "onPrimary": "#FFFFFF",
+    "text": "#E3E8FF",
+    "accent": "#8C9EFF"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#050B1E",
+      "#0D1838",
+      "#1A237E"
+    ],
+    "angle": 135
+  },
+  "font": "sans",
+  "grid": {
+    "columns": 4,
+    "rows": 6,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "squircle",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

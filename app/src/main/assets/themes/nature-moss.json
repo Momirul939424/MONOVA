@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "nature-moss",
+  "name": "Deep Moss",
+  "collection": "SILENT NATURE",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#16200F",
+    "surface": "#24331A",
+    "primary": "#6B8E23",
+    "onPrimary": "#10190A",
+    "text": "#EAF0DC",
+    "accent": "#C5D86D"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#16200F",
+      "#3B5323"
+    ],
+    "angle": 135
+  },
+  "font": "mono",
+  "grid": {
+    "columns": 5,
+    "rows": 6,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "square",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

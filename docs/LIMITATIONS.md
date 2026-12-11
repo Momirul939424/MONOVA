@@ -1,0 +1,16 @@
+# Limitations & honesty notes
+- **Never compiled.** No Android SDK/Gradle/network where this was generated. First CI run will likely expose compile errors.
+- **Tests not run.** `:engine` JUnit tests, `GridLogicTest`, and Robolectric `DatabaseTest` are written but unexecuted. Nothing was tested on any Android 10–16 device or emulator.
+- **Gradle wrapper jar absent** (cannot be downloaded offline). `gradlew` falls back to a system `gradle`; CI installs Gradle 8.11.1 itself.
+- **Local APK build on a phone** is generally blocked (x86_64 build-tools). GitHub Actions is the supported route.
+- Modules: only `:app` and `:engine`. `core/ data/ launcher/ feature/` are packages inside `:app`, not separate Gradle modules.
+- **Weather** is manual entry (no INTERNET/location permission by design).
+- **Music** widget sends media-key events; it does not show track metadata (that needs notification-listener access).
+- **Wallpaper**: MONOVA draws its own background (theme gradient or a picked image). It does not change the system wallpaper (needs SET_WALLPAPER / user chooser).
+- **Drag & drop** works within a page; moving across pages is done by re-adding from the drawer. Widgets can be dragged and removed but not resized.
+- **Fonts** map to system font families (sans/serif/mono/cursive); no custom font files are bundled, and "condensed" renders as sans.
+- **Icon packs**: icon mapping uses 4 bundled vector icons; there is no third-party icon-pack import.
+- Theme "assets": presets are JSON-defined gradients/colours; no bundled bitmap wallpapers.
+- Swipe-down notification shade uses reflection on `StatusBarManager` and may not work on every OEM ROM.
+- No lock-screen gesture (needs Accessibility/Device Admin, deliberately not used).
+- Weather/calendar widgets don't read the user's calendar (no READ_CALENDAR permission).

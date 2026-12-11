@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "pastel-lilac",
+  "name": "Lilac Cloud",
+  "collection": "SOFT PASTEL",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#F3EEFB",
+    "surface": "#FFFFFF",
+    "primary": "#B39DDB",
+    "onPrimary": "#2A1E44",
+    "text": "#2E2740",
+    "accent": "#D1C4E9"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#F3EEFB",
+      "#DCD0F2"
+    ],
+    "angle": 135
+  },
+  "font": "sans",
+  "grid": {
+    "columns": 4,
+    "rows": 6,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "teardrop",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

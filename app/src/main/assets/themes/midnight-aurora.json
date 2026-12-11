@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "midnight-aurora",
+  "name": "Aurora",
+  "collection": "MIDNIGHT",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#06121A",
+    "surface": "#0E2530",
+    "primary": "#00BFA5",
+    "onPrimary": "#00201B",
+    "text": "#DFF7F2",
+    "accent": "#64FFDA"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#06121A",
+      "#0B3C49",
+      "#00695C"
+    ],
+    "angle": 135
+  },
+  "font": "condensed",
+  "grid": {
+    "columns": 4,
+    "rows": 6,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "circle",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

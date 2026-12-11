@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "nature-mist",
+  "name": "Morning Mist",
+  "collection": "SILENT NATURE",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#E9EFEA",
+    "surface": "#FFFFFF",
+    "primary": "#5E8C74",
+    "onPrimary": "#FFFFFF",
+    "text": "#1E2B24",
+    "accent": "#9DBFAA"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#E9EFEA",
+      "#C6D8CC"
+    ],
+    "angle": 135
+  },
+  "font": "serif",
+  "grid": {
+    "columns": 4,
+    "rows": 6,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "circle",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "earth-sand",
+  "name": "Dune",
+  "collection": "EARTH TONE",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#F1E6D2",
+    "surface": "#FBF5E9",
+    "primary": "#A67C52",
+    "onPrimary": "#FFFFFF",
+    "text": "#2E2418",
+    "accent": "#D2B48C"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#F1E6D2",
+      "#E0CBA5"
+    ],
+    "angle": 135
+  },
+  "font": "sans",
+  "grid": {
+    "columns": 4,
+    "rows": 6,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "circle",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

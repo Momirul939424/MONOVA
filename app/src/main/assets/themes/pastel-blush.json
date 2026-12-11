@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "pastel-blush",
+  "name": "Blush",
+  "collection": "SOFT PASTEL",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#FFF1F3",
+    "surface": "#FFFFFF",
+    "primary": "#F4A6B8",
+    "onPrimary": "#3A1F26",
+    "text": "#3A2A2E",
+    "accent": "#FFD1DC"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#FFF1F3",
+      "#FFD9E0"
+    ],
+    "angle": 135
+  },
+  "font": "cursive",
+  "grid": {
+    "columns": 4,
+    "rows": 6,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "circle",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

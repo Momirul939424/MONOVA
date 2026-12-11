@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "mono-paper",
+  "name": "Paper",
+  "collection": "MONOCHROME",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#F7F7F5",
+    "surface": "#FFFFFF",
+    "primary": "#111111",
+    "onPrimary": "#FFFFFF",
+    "text": "#111111",
+    "accent": "#666666"
+  },
+  "wallpaper": {
+    "type": "solid",
+    "colors": [
+      "#F7F7F5"
+    ],
+    "angle": 135
+  },
+  "font": "serif",
+  "grid": {
+    "columns": 4,
+    "rows": 6,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "square",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

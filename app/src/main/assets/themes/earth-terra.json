@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "earth-terra",
+  "name": "Terracotta",
+  "collection": "EARTH TONE",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#241512",
+    "surface": "#3A231D",
+    "primary": "#C0562F",
+    "onPrimary": "#FFFFFF",
+    "text": "#F5E3DB",
+    "accent": "#E8A486"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#241512",
+      "#8A3B20"
+    ],
+    "angle": 135
+  },
+  "font": "condensed",
+  "grid": {
+    "columns": 5,
+    "rows": 6,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "square",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

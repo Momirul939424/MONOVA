@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "pastel-mint",
+  "name": "Mint Cream",
+  "collection": "SOFT PASTEL",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#EDF8F2",
+    "surface": "#FFFFFF",
+    "primary": "#8FD3B6",
+    "onPrimary": "#12332A",
+    "text": "#1F3A30",
+    "accent": "#C8F0DD"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#EDF8F2",
+      "#CBEEDC"
+    ],
+    "angle": 135
+  },
+  "font": "serif",
+  "grid": {
+    "columns": 4,
+    "rows": 6,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "squircle",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

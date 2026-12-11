@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "burgundy-velvet",
+  "name": "Velvet",
+  "collection": "BURGUNDY",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#2A0A12",
+    "surface": "#3D1220",
+    "primary": "#800020",
+    "onPrimary": "#FFFFFF",
+    "text": "#F5E6E8",
+    "accent": "#D4AF37"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#2A0A12",
+      "#5C0F25"
+    ],
+    "angle": 135
+  },
+  "font": "serif",
+  "grid": {
+    "columns": 4,
+    "rows": 6,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "squircle",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

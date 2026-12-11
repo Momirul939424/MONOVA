@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "mono-ink",
+  "name": "Ink",
+  "collection": "MONOCHROME",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#000000",
+    "surface": "#121212",
+    "primary": "#FFFFFF",
+    "onPrimary": "#000000",
+    "text": "#F2F2F2",
+    "accent": "#9E9E9E"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#000000",
+      "#1A1A1A"
+    ],
+    "angle": 135
+  },
+  "font": "sans",
+  "grid": {
+    "columns": 4,
+    "rows": 6,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "circle",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

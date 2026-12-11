@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "nature-forest",
+  "name": "Forest Hush",
+  "collection": "SILENT NATURE",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#0F1F17",
+    "surface": "#1B3326",
+    "primary": "#2F6B4F",
+    "onPrimary": "#FFFFFF",
+    "text": "#E8F2EA",
+    "accent": "#A8D5BA"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#0F1F17",
+      "#2F6B4F"
+    ],
+    "angle": 135
+  },
+  "font": "sans",
+  "grid": {
+    "columns": 4,
+    "rows": 6,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "squircle",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}

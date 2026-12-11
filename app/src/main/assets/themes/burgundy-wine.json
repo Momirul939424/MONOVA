@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "burgundy-wine",
+  "name": "Wine Cellar",
+  "collection": "BURGUNDY",
+  "author": "MONOVA",
+  "palette": {
+    "background": "#1E070D",
+    "surface": "#33101B",
+    "primary": "#6D1A36",
+    "onPrimary": "#FFFFFF",
+    "text": "#F2DCE0",
+    "accent": "#C97B84"
+  },
+  "wallpaper": {
+    "type": "gradient",
+    "colors": [
+      "#1E070D",
+      "#4A1228",
+      "#6D1A36"
+    ],
+    "angle": 135
+  },
+  "font": "sans",
+  "grid": {
+    "columns": 5,
+    "rows": 6,
+    "pages": 3
+  },
+  "dock": {
+    "slots": 4,
+    "translucent": true
+  },
+  "iconShape": "circle",
+  "iconMappings": {},
+  "widgets": [
+    {
+      "type": "clock",
+      "page": 0,
+      "col": 0,
+      "row": 0,
+      "spanX": 4,
+      "spanY": 1
+    },
+    {
+      "type": "date",
+      "page": 0,
+      "col": 0,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    },
+    {
+      "type": "battery",
+      "page": 0,
+      "col": 2,
+      "row": 1,
+      "spanX": 2,
+      "spanY": 1
+    }
+  ]
+}
