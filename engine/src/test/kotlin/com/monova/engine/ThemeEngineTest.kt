@@ -14,14 +14,14 @@ class ThemeEngineTest {
         assertIs<ParseResult.Ok>(r)
         assertEquals("test-theme", r.theme.id)
     }
-    @Test fun rejectsMalformedJson() = assertIs<ParseResult.Fail>(ThemeCodec.parse("{not json"))
+    @Test fun rejectsMalformedJson() { assertIs<ParseResult.Fail>(ThemeCodec.parse("{not json")) }
     @Test fun rejectsBadColor() {
         val r = ThemeCodec.parse(sample(color = "red"))
         assertIs<ParseResult.Fail>(r); assertTrue(r.errors.any { "background" in it })
     }
-    @Test fun rejectsBadGrid() = assertIs<ParseResult.Fail>(ThemeCodec.parse(sample(cols = 99)))
-    @Test fun rejectsBadId() = assertIs<ParseResult.Fail>(ThemeCodec.parse(sample(id = "../evil")))
-    @Test fun rejectsOversize() = assertIs<ParseResult.Fail>(ThemeCodec.parse(" ".repeat(300_000)))
+    @Test fun rejectsBadGrid() { assertIs<ParseResult.Fail>(ThemeCodec.parse(sample(cols = 99))) }
+    @Test fun rejectsBadId() { assertIs<ParseResult.Fail>(ThemeCodec.parse(sample(id = "../evil"))) }
+    @Test fun rejectsOversize() { assertIs<ParseResult.Fail>(ThemeCodec.parse(" ".repeat(300_000))) }
     @Test fun rejectsPathTraversalIconRef() {
         val t = (ThemeCodec.parse(sample()) as ParseResult.Ok).theme.copy(iconMappings = mapOf("com.a.b" to "../../x"))
         assertTrue(ThemeValidator.validate(t).isNotEmpty())
